@@ -1,0 +1,348 @@
+{
+  "ejemplos_datos": {
+    "usuarios": {
+      "admin": {
+        "id": 1,
+        "nombre": "Administrador Sistema",
+        "email": "admin@hotel.com",
+        "password": "admin123",
+        "telefono": "+34 600 000 001",
+        "rol": "admin",
+        "estado": "activo",
+        "descripcion": "Acceso total al sistema, gestiona todo"
+      },
+      "operador": {
+        "id": 2,
+        "nombre": "Operador Hotel",
+        "email": "operador@hotel.com",
+        "password": "operador123",
+        "telefono": "+34 600 000 002",
+        "rol": "operador",
+        "estado": "activo",
+        "descripcion": "Gestiona reservas del día, confirma y reprograma"
+      },
+      "cliente": {
+        "id": 3,
+        "nombre": "Cliente Ejemplo",
+        "email": "cliente@hotel.com",
+        "password": "cliente123",
+        "telefono": "+34 600 000 003",
+        "rol": "cliente",
+        "estado": "activo",
+        "descripcion": "Puede crear y gestionar sus propias reservas"
+      }
+    },
+
+    "reservas_ejemplo": [
+      {
+        "id": 101,
+        "usuario_id": 3,
+        "tipo_habitacion": "individual",
+        "cantidad_huespedes": 1,
+        "fecha_entrada": "2024-02-15",
+        "fecha_salida": "2024-02-18",
+        "dias": 3,
+        "precio_noche": 80,
+        "precio_base": 240,
+        "descuento": 12,
+        "impuestos": 34.2,
+        "precio_total": 262.2,
+        "estado": "confirmado",
+        "observaciones": "Cliente VIP",
+        "fecha_creacion": "2024-01-10T08:00:00Z"
+      },
+      {
+        "id": 102,
+        "usuario_id": 3,
+        "tipo_habitacion": "doble",
+        "cantidad_huespedes": 2,
+        "fecha_entrada": "2024-03-01",
+        "fecha_salida": "2024-03-08",
+        "dias": 7,
+        "precio_noche": 120,
+        "precio_base": 840,
+        "descuento": 84,
+        "impuestos": 113.4,
+        "precio_total": 869.4,
+        "estado": "pendiente",
+        "observaciones": "Llegada tarde (22:00h)",
+        "fecha_creacion": "2024-01-12T10:30:00Z"
+      },
+      {
+        "id": 103,
+        "usuario_id": 3,
+        "tipo_habitacion": "suite",
+        "cantidad_huespedes": 3,
+        "fecha_entrada": "2024-02-25",
+        "fecha_salida": "2024-02-27",
+        "dias": 2,
+        "precio_noche": 200,
+        "precio_base": 400,
+        "descuento": 0,
+        "impuestos": 60,
+        "precio_total": 460,
+        "estado": "cancelado",
+        "observaciones": "",
+        "fecha_creacion": "2024-01-08T14:15:00Z",
+        "fecha_cancelacion": "2024-01-09T09:00:00Z"
+      }
+    ],
+
+    "tipos_habitacion": {
+      "individual": {
+        "nombre": "Habitación Individual",
+        "capacidad": 1,
+        "precio_noche": 80,
+        "servicios": [
+          "Baño privado",
+          "WiFi gratis",
+          "TV LED 32 pulgadas",
+          "Aire acondicionado",
+          "Desayuno incluido"
+        ],
+        "imagen": "individual.jpg",
+        "descripcion": "Perfecta para viajeros en solitario o ejecutivos"
+      },
+      "doble": {
+        "nombre": "Habitación Doble",
+        "capacidad": 2,
+        "precio_noche": 120,
+        "servicios": [
+          "Cama doble premium",
+          "Baño con ducha grande",
+          "WiFi gratis",
+          "TV LED 40 pulgadas",
+          "Aire acondicionado",
+          "Nevera bar",
+          "Desayuno incluido"
+        ],
+        "imagen": "doble.jpg",
+        "descripcion": "Ideal para parejas y pequeños grupos"
+      },
+      "suite": {
+        "nombre": "Suite Estándar",
+        "capacidad": 3,
+        "precio_noche": 200,
+        "servicios": [
+          "Sala separada",
+          "Cama king size",
+          "Baño de lujo",
+          "WiFi gratis",
+          "TV LED 50 pulgadas",
+          "Aire acondicionado",
+          "Nevera bar bien surtida",
+          "Minibar",
+          "Desayuno buffet incluso",
+          "Servicio de habitación 24/7"
+        ],
+        "imagen": "suite.jpg",
+        "descripcion": "Lujo y confort para familias pequeñas"
+      },
+      "ejecutiva": {
+        "nombre": "Suite Ejecutiva",
+        "capacidad": 4,
+        "precio_noche": 250,
+        "servicios": [
+          "Sala de estar premium",
+          "2 baños completos",
+          "Cama king size + sofá cama",
+          "WiFi premium ultra-rápido",
+          "TV LED 55 pulgadas",
+          "Aire acondicionado zona",
+          "Mini cocina equipada",
+          "Nevera bar y minibar",
+          "Bata de baño y pantuflas",
+          "Artículos de aseo de lujo",
+          "Desayuno buffet gourmet",
+          "Servicio concierge 24/7",
+          "Acceso a piscina y gimnasio"
+        ],
+        "imagen": "ejecutiva.jpg",
+        "descripcion": "Máximo lujo para huéspedes exigentes"
+      }
+    },
+
+    "estados_posibles": {
+      "pendiente": {
+        "descripcion": "Reserva creada, en espera de confirmación",
+        "color": "#f39c12",
+        "icono": "clock",
+        "puede_transicionar_a": ["confirmado", "cancelado"],
+        "quien_puede": ["operador", "admin"]
+      },
+      "confirmado": {
+        "descripcion": "Reserva confirmada, cliente puede hacer check-in",
+        "color": "#27ae60",
+        "icono": "check-circle",
+        "puede_transicionar_a": ["cancelado"],
+        "quien_puede": ["cliente (solo cancelar)", "admin"]
+      },
+      "cancelado": {
+        "descripcion": "Reserva anulada, estado terminal",
+        "color": "#e74c3c",
+        "icono": "times-circle",
+        "puede_transicionar_a": [],
+        "quien_puede": []
+      }
+    },
+
+    "historial_movimientos_ejemplo": [
+      {
+        "id": 1001,
+        "timestamp": "2024-01-15T10:30:00Z",
+        "usuario_id": 3,
+        "tipo": "crear",
+        "entidad": "reserva",
+        "entidad_id": 101,
+        "descripcion": "Nueva reserva creada: individual",
+        "detalles": {
+          "tipo_habitacion": "individual",
+          "fecha_entrada": "2024-02-15",
+          "fecha_salida": "2024-02-18"
+        }
+      },
+      {
+        "id": 1002,
+        "timestamp": "2024-01-15T11:45:00Z",
+        "usuario_id": 2,
+        "tipo": "cambiar_estado",
+        "entidad": "reserva",
+        "entidad_id": 101,
+        "descripcion": "Estado cambiado: pendiente -> confirmado",
+        "detalles": {
+          "estado_anterior": "pendiente",
+          "estado_nuevo": "confirmado",
+          "motivo": "Confirmada por operador"
+        }
+      },
+      {
+        "id": 1003,
+        "timestamp": "2024-01-16T09:15:00Z",
+        "usuario_id": 2,
+        "tipo": "reprogramar",
+        "entidad": "reserva",
+        "entidad_id": 102,
+        "descripcion": "Reserva reprogramada: 2024-03-01 -> 2024-03-05",
+        "detalles": {
+          "fecha_anterior": "2024-03-01",
+          "fecha_nueva": "2024-03-05",
+          "precio_anterior": 869.4,
+          "precio_nuevo": 934.8
+        }
+      },
+      {
+        "id": 1004,
+        "timestamp": "2024-01-09T09:00:00Z",
+        "usuario_id": 3,
+        "tipo": "cancelar",
+        "entidad": "reserva",
+        "entidad_id": 103,
+        "descripcion": "Reserva cancelada: suite",
+        "detalles": {
+          "razon": "Cambio de planes del cliente",
+          "fecha_cancelacion": "2024-01-09T09:00:00Z"
+        }
+      }
+    ],
+
+    "estadisticas_ejemplo": {
+      "resumen_general": {
+        "total_usuarios": 15,
+        "clientes": 12,
+        "operadores": 2,
+        "administradores": 1,
+        "total_reservas": 45,
+        "reservas_pendientes": 8,
+        "reservas_confirmadas": 32,
+        "reservas_canceladas": 5,
+        "ingresos_totales": 12450.50,
+        "ocupacion_promedio": "72.5%"
+      },
+
+      "ingresos_por_habitacion": {
+        "individual": 3200.00,
+        "doble": 4560.50,
+        "suite": 2890.00,
+        "ejecutiva": 1800.00
+      },
+
+      "ocupacion_por_habitacion": {
+        "individual": 8,
+        "doble": 12,
+        "suite": 7,
+        "ejecutiva": 5
+      },
+
+      "metricas_operacionales": {
+        "promedio_dias_estadia": 3.2,
+        "promedio_precio_noche": 154.25,
+        "tasa_ocupacion_dia": "68%",
+        "tasa_cancelacion": "11.1%"
+      }
+    },
+
+    "validaciones_y_reglas": {
+      "fechas": {
+        "rango_futuro_maximo": 365,
+        "unidad": "dias",
+        "minimo_noches": 1,
+        "maxima_anticipacion": "365 dias",
+        "ventana_cancelacion": 24,
+        "unidad_ventana": "horas"
+      },
+
+      "huespedes": {
+        "minimo": 1,
+        "maximo_individual": 1,
+        "maximo_doble": 2,
+        "maximo_suite": 3,
+        "maximo_ejecutiva": 4
+      },
+
+      "precios": {
+        "descuento_corto_plazo": {
+          "condicion": "menos de 3 noches",
+          "porcentaje": 0
+        },
+        "descuento_medio_plazo": {
+          "condicion": "3-6 noches",
+          "porcentaje": 5
+        },
+        "descuento_largo_plazo": {
+          "condicion": "7+ noches",
+          "porcentaje": 10
+        },
+        "iva": 15
+      },
+
+      "roles_permisos": {
+        "cliente": {
+          "crear_reserva": true,
+          "editar_propias": false,
+          "cancelar_propia": "si >24h",
+          "ver_propias": true,
+          "ver_historial_propio": true,
+          "ver_todas": false
+        },
+        "operador": {
+          "confirmar_reservas": true,
+          "reprogramar_fechas": true,
+          "ver_agenda_diaria": true,
+          "ver_todas": true,
+          "eliminar": false,
+          "crear_usuario": false
+        },
+        "admin": {
+          "crear_reserva": true,
+          "modificar_cualquiera": true,
+          "eliminar_reserva": true,
+          "crear_usuario": true,
+          "editar_usuario": true,
+          "eliminar_usuario": true,
+          "ver_estadisticas": true,
+          "ver_historial": true
+        }
+      }
+    }
+  }
+}

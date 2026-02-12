@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Reservas - Hotel Prime Services</title>
+    
+    <!-- Google Fonts - Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- SECCIÓN DE AUTENTICACIÓN -->
+    <div id="auth-section" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <i class="fas fa-hotel hotel-icon"></i>
+                <h1>Hotel Prime Services</h1>
+                <p class="subtitle">Sistema de Reservas Profesional</p>
+            </div>
+
+            <ul class="nav nav-tabs mb-4" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" data-bs-toggle="tab" href="#login-tab">Iniciar Sesión</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#register-tab">Registrarse</a>
+                </li>
+            </ul>
+
+            <!-- TAB: LOGIN -->
+            <div class="tab-content">
+                <div id="login-tab" class="tab-pane fade show active">
+                    <form id="login-form">
+                        <div class="mb-3">
+                            <label for="login-email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="login-email" placeholder="usuario@ejemplo.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="login-password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="login-password" placeholder="Contraseña" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-lg">
+                            <i class="fas fa-sign-in-alt"></i> Ingresar
+                        </button>
+                        
+                        <!-- Demo Credentials -->
+                        <div class="demo-info mt-4 p-3 bg-light rounded">
+                            <h6 class="mb-2"><i class="fas fa-key"></i> Credenciales de Prueba:</h6>
+                            <small>
+                                <p><strong>Admin:</strong> admin@hotel.com / admin123</p>
+                                <p><strong>Operador:</strong> operador@hotel.com / operador123</p>
+                                <p><strong>Cliente:</strong> cliente@hotel.com / cliente123</p>
+                            </small>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB: REGISTRO -->
+                <div id="register-tab" class="tab-pane fade">
+                    <form id="register-form">
+                        <div class="mb-3">
+                            <label for="register-name" class="form-label">Nombre Completo</label>
+                            <input type="text" class="form-control" id="register-name" placeholder="Juan Pérez" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="register-email" placeholder="usuario@ejemplo.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-phone" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="register-phone" placeholder="+34 600 123 456" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="register-password" placeholder="Contraseña" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="register-password-confirm" class="form-label">Confirmar Contraseña</label>
+                            <input type="password" class="form-control" id="register-password-confirm" placeholder="Confirmar contraseña" required>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="register-terms" required>
+                                <label class="form-check-label" for="register-terms">
+                                    Acepto los términos y condiciones
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 btn-lg">
+                            <i class="fas fa-user-plus"></i> Registrarse
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE APLICACIÓN (Oculta hasta autenticar) -->
+    <div id="app-section" style="display: none;">
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <i class="fas fa-leaf"></i> Hotel Prime Services
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <span class="nav-link">
+                                <i class="fas fa-user-circle"></i> <span id="user-name"></span> 
+                                <span class="badge" id="user-role"></span>
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <button class="btn btn-link nav-link" id="logout-btn" style="color: rgba(255,255,255,0.9);">
+                                <i class="fas fa-sign-out-alt"></i> Salir
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- CONTENEDOR PRINCIPAL -->
+        <div class="container-fluid mt-4">
+            <!-- ALERTAS ---->
+            <div id="alerts-container"></div>
+
+            <!-- SIDEBAR Y CONTENIDO -->
+            <div class="row">
+                <!-- SIDEBAR NAVEGACIÓN -->
+                <div class="col-lg-3 mb-4">
+                    <div class="list-group sticky-top" style="top: 80px;">
+                        <!-- OPCIONES CLIENTE -->
+                        <div id="menu-cliente" class="role-menu" style="display: none;">
+                            <a href="#" data-view="cliente-dashboard" class="list-group-item list-group-item-action">
+                                <i class="fas fa-home"></i> Inicio
+                            </a>
+                            <a href="#" data-view="crear-reserva" class="list-group-item list-group-item-action">
+                                <i class="fas fa-plus-circle"></i> Crear Reserva
+                            </a>
+                            <a href="#" data-view="mis-reservas" class="list-group-item list-group-item-action">
+                                <i class="fas fa-calendar-check"></i> Mis Reservas
+                            </a>
+                            <a href="#" data-view="historial-cliente" class="list-group-item list-group-item-action">
+                                <i class="fas fa-history"></i> Historial
+                            </a>
+                        </div>
+
+                        <!-- OPCIONES OPERADOR -->
+                        <div id="menu-operador" class="role-menu" style="display: none;">
+                            <a href="#" data-view="operador-dashboard" class="list-group-item list-group-item-action">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                            <a href="#" data-view="agenda-diaria" class="list-group-item list-group-item-action">
+                                <i class="fas fa-calendar-day"></i> Agenda Diaria
+                            </a>
+                            <a href="#" data-view="confirmar-reservas" class="list-group-item list-group-item-action">
+                                <i class="fas fa-check-circle"></i> Confirmar Reservas
+                            </a>
+                            <a href="#" data-view="reprogramar-reservas" class="list-group-item list-group-item-action">
+                                <i class="fas fa-exchange-alt"></i> Reprogramar
+                            </a>
+                        </div>
+
+                        <!-- OPCIONES ADMINISTRADOR -->
+                        <div id="menu-admin" class="role-menu" style="display: none;">
+                            <a href="#" data-view="admin-dashboard" class="list-group-item list-group-item-action">
+                                <i class="fas fa-chart-line"></i> Dashboard
+                            </a>
+                            <a href="#" data-view="todas-reservas" class="list-group-item list-group-item-action">
+                                <i class="fas fa-list"></i> Todas las Reservas
+                            </a>
+                            <a href="#" data-view="gestionar-usuarios" class="list-group-item list-group-item-action">
+                                <i class="fas fa-users"></i> Gestionar Usuarios
+                            </a>
+                            <a href="#" data-view="estadisticas" class="list-group-item list-group-item-action">
+                                <i class="fas fa-chart-bar"></i> Estadísticas
+                            </a>
+                            <a href="#" data-view="historial-movimientos" class="list-group-item list-group-item-action">
+                                <i class="fas fa-history"></i> Historial Movimientos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTENIDO PRINCIPAL -->
+                <div class="col-lg-9">
+                    <!-- CLIENTE: DASHBOARD -->
+                    <div id="cliente-dashboard" class="view-section" style="display: none;">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h2><i class="fas fa-home"></i> Bienvenido</h2>
+                                <p class="lead">Sistema de Reservas - Hotel Prime Services</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card bg-primary text-white">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-calendar-check"></i> Mis Reservas</h5>
+                                        <p class="display-6" id="cliente-total-reservas">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card bg-success text-white">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-check"></i> Confirmadas</h5>
+                                        <p class="display-6" id="cliente-reservas-confirmadas">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CLIENTE: CREAR RESERVA -->
+                    <div id="crear-reserva" class="view-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h3><i class="fas fa-plus-circle"></i> Nueva Reserva</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="form-nueva-reserva">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="reserva-tipo-habitacion" class="form-label">Tipo de Habitación</label>
+                                            <select class="form-select" id="reserva-tipo-habitacion" required>
+                                                <option value="">Seleccione...</option>
+                                                <option value="individual">Individual - $80/noche</option>
+                                                <option value="doble">Doble - $120/noche</option>
+                                                <option value="suite">Suite - $200/noche</option>
+                                                <option value="ejecutiva">Ejecutiva - $250/noche</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="reserva-cantidad-huespedes" class="form-label">Cantidad de Huéspedes</label>
+                                            <input type="number" class="form-control" id="reserva-cantidad-huespedes" min="1" max="4" required>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="reserva-fecha-entrada" class="form-label">Fecha de Entrada</label>
+                                            <input type="date" class="form-control" id="reserva-fecha-entrada" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="reserva-fecha-salida" class="form-label">Fecha de Salida</label>
+                                            <input type="date" class="form-control" id="reserva-fecha-salida" required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="reserva-observaciones" class="form-label">Observaciones</label>
+                                        <textarea class="form-control" id="reserva-observaciones" rows="3"></textarea>
+                                    </div>
+                                    <div class="alert alert-info" id="precio-total" style="display: none;">
+                                        <strong>Precio Total: </strong><span id="precio-cantidad">$0</span>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <i class="fas fa-save"></i> Crear Reserva
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CLIENTE: MIS RESERVAS -->
+                    <div id="mis-reservas" class="view-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h3><i class="fas fa-calendar-check"></i> Mis Reservas</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="lista-mis-reservas"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CLIENTE: HISTORIAL -->
+                    <div id="historial-cliente" class="view-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h3><i class="fas fa-history"></i> Historial de Reservas</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" id="filtro-historial-cliente" placeholder="Buscar por ID o estado...">
+                                </div>
+                                <div id="lista-historial-cliente"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OPERADOR: DASHBOARD -->
+                    <div id="operador-dashboard" class="view-section" style="display: none;">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h2><i class="fas fa-tachometer-alt"></i> Dashboard Operador</h2>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="card bg-primary text-white">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Pendientes</h5>
+                                        <p class="display-6" id="op-reservas-pendientes">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-success text-white">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Confirmadas</h5>
+                                        <p class="display-6" id="op-reservas-confirmadas">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-warning text-white">
+                                    <div class="card-body">
+                                        <h5 class="card-title">En Proceso</h5>
+                                        <p class="display-6" id="op-reservas-proceso">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-danger text-white">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Canceladas</h5>
+                                        <p class="display-6" id="op-reservas-canceladas">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OPERADOR: AGENDA DIARIA -->
+                    <div id="agenda-diaria" class="view-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h3><i class="fas fa-calendar-day"></i> Agenda Diaria</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <input type="date" class="form-control" id="agenda-fecha-filtro">
+                                </div>
+                                <div id="lista-agenda-diaria"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OPERADOR: CONFIRMAR RESERVAS -->
+                    <div id="confirmar-reservas" class="view-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h3><i class="fas fa-check-circle"></i> Confirmar Reservas Pendientes</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="lista-confirmar-reservas"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OPERADOR: REPROGRAMAR -->
+                    <div id="reprogramar-reservas" class="view-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h3><i class="fas fa-exchange-alt"></i> Reprogramar Reservas</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" id="filtro-reprogramar" placeholder="Buscar reserva por ID...">
+                                </div>
+                                <div id="lista-reprogramar-reservas"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADMIN: DASHBOARD -->
+                    <div id="admin-dashboard" class="view-section" style="display: none;">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h2><i class="fas fa-chart-line"></i> Dashboard Administrativa</h2>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="card bg-primary text-white">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Total Usuarios</h5>
+                                        <p class="display-6" id="admin-total-usuarios">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-success text-white">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Total Reservas</h5>
+                                        <p class="display-6" id="admin-total-reservas">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-warning text-white">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Ingresos</h5>
+                                        <p class="display-6" id="admin-ingresos">$0</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card bg-info text-white">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Ocupación</h5>
+                                        <p class="display-6" id="admin-ocupacion">0%</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADMIN: TODAS LAS RESERVAS -->
+                    <div id="todas-reservas" class="view-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h3><i class="fas fa-list"></i> Todas las Reservas</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control" id="filtro-reservas" placeholder="Buscar por cliente, ID...">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <select class="form-select" id="filtro-reservas-estado">
+                                            <option value="">Todos los estados</option>
+                                            <option value="pendiente">Pendiente</option>
+                                            <option value="confirmado">Confirmado</option>
+                                            <option value="cancelado">Cancelado</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="lista-todas-reservas"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADMIN: GESTIONAR USUARIOS -->
+                    <div id="gestionar-usuarios" class="view-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                                <h3 class="mb-0"><i class="fas fa-users"></i> Gestionar Usuarios</h3>
+                                <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#modal-nuevo-usuario">
+                                    <i class="fas fa-plus"></i> Nuevo Usuario
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" id="filtro-usuarios" placeholder="Buscar usuario...">
+                                </div>
+                                <div id="lista-usuarios"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADMIN: ESTADÍSTICAS -->
+                    <div id="estadisticas" class="view-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h3><i class="fas fa-chart-bar"></i> Estadísticas Detalladas</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <h5>Distribución por Estado de Reservas</h5>
+                                        <canvas id="chart-estados"></canvas>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Ingresos por Tipo de Habitación</h5>
+                                        <canvas id="chart-ingresos"></canvas>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h5>Estadísticas por Tipo de Habitación</h5>
+                                        <div id="tabla-estadisticas-habitaciones"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADMIN: HISTORIAL MOVIMIENTOS -->
+                    <div id="historial-movimientos" class="view-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h3><i class="fas fa-history"></i> Historial de Movimientos</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" id="filtro-movimientos-usuario" placeholder="Buscar usuario...">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="filtro-movimientos-tipo">
+                                            <option value="">Todos los tipos</option>
+                                            <option value="crear">Crear</option>
+                                            <option value="actualizar">Actualizar</option>
+                                            <option value="cancelar">Cancelar</option>
+                                            <option value="cambiar_estado">Cambiar Estado</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="date" class="form-control" id="filtro-movimientos-fecha">
+                                    </div>
+                                </div>
+                                <div id="lista-historial-movimientos"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: NUEVA RESERVA (para admin) -->
+    <div class="modal fade" id="modal-nueva-reserva" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus-circle"></i> Nueva Reserva</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-admin-nueva-reserva">
+                        <div class="mb-3">
+                            <label class="form-label">Cliente</label>
+                            <select class="form-select" id="modal-cliente-id" required>
+                                <option value="">Seleccione cliente...</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Habitación</label>
+                            <select class="form-select" id="modal-tipo-habitacion" required>
+                                <option value="">Seleccione...</option>
+                                <option value="individual">Individual</option>
+                                <option value="doble">Doble</option>
+                                <option value="suite">Suite</option>
+                                <option value="ejecutiva">Ejecutiva</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha Entrada</label>
+                                <input type="date" class="form-control" id="modal-fecha-entrada" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha Salida</label>
+                                <input type="date" class="form-control" id="modal-fecha-salida" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btn-guardar-reserva-admin">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: NUEVO USUARIO -->
+    <div class="modal fade" id="modal-nuevo-usuario" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-plus"></i> Nuevo Usuario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-nuevo-usuario">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="modal-user-nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="modal-user-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="modal-user-telefono" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Rol</label>
+                            <select class="form-select" id="modal-user-rol" required>
+                                <option value="cliente">Cliente</option>
+                                <option value="operador">Operador</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="modal-user-password" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btn-guardar-usuario">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: REPROGRAMAR FECHAS -->
+    <div class="modal fade" id="modal-reprogramar" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-exchange-alt"></i> Reprogramar Reserva</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-reprogramar">
+                        <div class="mb-3">
+                            <label class="form-label">Nueva Fecha Entrada</label>
+                            <input type="date" class="form-control" id="modal-nueva-fecha-entrada" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nueva Fecha Salida</label>
+                            <input type="date" class="form-control" id="modal-nueva-fecha-salida" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btn-guardar-reprogramacion">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: VER DETALLES RESERVA -->
+    <div class="modal fade" id="modal-detalle-reserva" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-info-circle"></i> Detalles de Reserva</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="contenido-detalle-reserva"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js para estadísticas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    
+    <!-- Scripts de la aplicación -->
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/reservas.js"></script>
+    <script src="assets/js/estadisticas.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
